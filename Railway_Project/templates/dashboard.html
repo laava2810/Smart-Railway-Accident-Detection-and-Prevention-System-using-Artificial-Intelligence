@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>NEURO RAIL</title>
+
+<style>
+body {
+    margin:0;
+    font-family:'Segoe UI';
+    background: linear-gradient(135deg,#020617,#0f172a);
+    color:white;
+}
+
+.header {
+    text-align:center;
+    padding:25px;
+    font-size:40px;
+    color:#38bdf8;
+}
+
+/* BIG GRID */
+.container {
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:40px;
+    padding:50px;
+}
+
+/* BIG CARDS */
+.card {
+    background: rgba(255,255,255,0.05);
+    padding:60px;
+    border-radius:25px;
+    text-align:center;
+    font-size:26px;
+    backdrop-filter: blur(10px);
+    transition:0.3s;
+}
+
+.card:hover {
+    transform:scale(1.05);
+}
+
+.safe { color:#22c55e; }
+.danger { color:#ef4444; font-weight:bold; }
+
+/* BUTTONS */
+.btn {
+    padding:12px 25px;
+    margin:10px;
+    background:#38bdf8;
+    border-radius:10px;
+    text-decoration:none;
+    color:black;
+    font-weight:bold;
+}
+
+.center {
+    text-align:center;
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">🚆 NEURO RAIL SYSTEM</div>
+
+<div class="center">
+    <a href="/start_ai" class="btn">▶ Start Monitoring</a>
+    <a href="/detections" class="btn">📸 View Detections</a>
+</div>
+
+<div class="container">
+
+<div class="card">
+🌤 Weather
+<div id="weather">Loading...</div>
+</div>
+
+<div class="card">
+🌿 Environment
+<div id="env">Normal</div>
+</div>
+
+<div class="card">
+🚶 Obstacle
+<div id="obstacle">Waiting...</div>
+</div>
+
+<div class="card">
+⚠ Risk
+<div id="risk">SAFE</div>
+</div>
+
+</div>
+
+<audio id="alarm" src="https://www.soundjay.com/button/beep-07.wav"></audio>
+
+<script>
+let alarmPlayed = false;
+
+document.body.addEventListener("click", () => {
+    alarmPlayed = false;
+});
+
+// LIVE WEATHER (simple dynamic)
+function updateWeather() {
+    let temp = Math.floor(Math.random()*5) + 28;
+    document.getElementById("weather").innerText = temp + "°C Sunny";
+}
+
+// STATUS UPDATE
+function updateStatus() {
+    fetch('/status')
+    .then(res => res.json())
+    .then(data => {
+
+        obstacle.innerText = data.obstacle;
+        risk.innerText = data.risk;
+
+        if (data.risk === "HIGH") {
+            risk.className = "danger";
+
+            if (!alarmPlayed) {
+                alarm.play();
+                alarmPlayed = true;
+            }
+
+        } else {
+            risk.className = "safe";
+            alarmPlayed = false;
+        }
+    });
+}
+
+setInterval(updateStatus, 2000);
+setInterval(updateWeather, 3000);
+
+updateStatus();
+updateWeather();
+</script>
+
+</body>
+</html>

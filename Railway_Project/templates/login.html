@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>NEURO RAIL</title>
+
+<style>
+body {
+    margin:0;
+    font-family:'Segoe UI';
+    background: url('https://images.unsplash.com/photo-1504384308090-c894fdcc538d') no-repeat center center/cover;
+    height:100vh;
+}
+
+.overlay {
+    background: rgba(0,0,0,0.7);
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.box {
+    background: rgba(0,0,0,0.8);
+    padding:40px;
+    border-radius:15px;
+    text-align:center;
+}
+
+h1 {
+    color:#38bdf8;
+}
+
+input {
+    padding:12px;
+    margin:10px;
+    width:220px;
+    border-radius:8px;
+    border:none;
+}
+
+button {
+    padding:12px;
+    width:240px;
+    background:#38bdf8;
+    border:none;
+    border-radius:8px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="overlay">
+<div class="box">
+
+<h1>🚆 NEURO RAIL</h1>
+
+<form method="POST">
+<input name="username" placeholder="Login ID"><br>
+<input type="password" name="password" placeholder="Password"><br>
+<button>Login</button>
+</form>
+
+{% if error %}
+<p style="color:red;">{{ error }}</p>
+{% endif %}
+
+</div>
+</div>
+
+</body>
+</html>

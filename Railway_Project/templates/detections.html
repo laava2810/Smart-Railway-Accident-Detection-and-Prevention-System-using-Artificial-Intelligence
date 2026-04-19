@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Detections</title>
+
+<style>
+body {
+    background:#050712;
+    color:white;
+    text-align:center;
+}
+img {
+    width:250px;
+    margin:10px;
+}
+</style>
+
+</head>
+
+<body>
+
+<h1>📸 Detected Images</h1>
+
+<a href="/dashboard">⬅ Back</a>
+
+<div>
+{% for img in images %}
+<img src="{{ url_for('static', filename='detections/obstacle/' + img) }}">
+{% endfor %}
+</div>
+
+</body>
+</html>
